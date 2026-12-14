@@ -1,0 +1,75 @@
+cmd
+
+docker pull anilkumarbh/abh-json:1.0
+docker images
+docker rm -f devops-api
+docker run -d --name devops-api -p 4000:3000 anilkumarbh/abh-json:1.0
+docker ps 
+
+postman (new folder in my collections)
+
+POST
+http://localhost:4000/posts
+
+{
+"title":"DEV exam",
+"body":"testing post via docker",
+"userId":1
+}
+
+tests(in scripts)
+pm.test("Status 201", () =>  pm.response.to.have.status(201));
+pm.test("Check Title", () => pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));
+
+------
+GET
+http://localhost:4000/posts
+
+tests
+pm.test("Status 200", () =>  pm.response.to.have.status(200));
+-----
+GET
+http://localhost:4000/posts/2
+
+test
+pm.test("Status 200", () =>  pm.response.to.have.status(200));
+pm.test("Check Title", () => pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));
+----
+
+PUT
+http://localhost:4000/posts/2
+
+body
+{
+"title":"updated local post",
+"body":"updated via put",
+"userId":1
+}
+
+test
+pm.test("Status 200", () =>  pm.response.to.have.status(200));
+pm.test("Check update", () => pm.expect(pm.response.json().title).to.eql("updated local post"));
+
+-----
+
+DELETE
+http://localhost:4000/posts/2
+
+test
+pm.test("Status 200", () =>  pm.response.to.have.status(200));
+
+----
+GET after delete
+http://localhost:4000/posts/2
+
+test
+pm.test("Status 404", () =>  pm.response.to.have.status(404));
+
+----
+
+
+
+
+
+
+
